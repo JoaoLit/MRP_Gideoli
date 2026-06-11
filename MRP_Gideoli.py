@@ -585,9 +585,9 @@ def render_table(df_t: pd.DataFrame, money_cols=(), int_cols=(), pct_cols=(), fl
 
     styled = df_t.style.format(fmt)
     if 'Prioridade' in df_t.columns:
-        styled = styled.applymap(style_priority, subset=['Prioridade'])
+        styled = styled.map(style_priority, subset=['Prioridade'])
     if 'Classe ABC' in df_t.columns:
-        styled = styled.applymap(style_abc, subset=['Classe ABC'])
+        styled = styled.map(style_abc, subset=['Classe ABC'])
     if 'Faturamento' in df_t.columns:
         styled = styled.background_gradient(subset=['Faturamento'], cmap='Blues')
 
